@@ -33,6 +33,7 @@ advanced-ml-portfolio/
 | TD1 | Initialize the skeleton; freeze data hash, time boundary, seasonal-naive baseline and first `TS-01` pointers. |
 | TD2 | Add rolling-origin model comparison, information-boundary audit, failure period and configuration paths. |
 | TD3 | done (development_only); reorder heuristic frozen as TD4 comparator | `02_labs/TD3_mdp_reward_baselines/TD3_completed.ipynb` | `02_labs/TD3_mdp_reward_baselines/outputs/` |
+| TD4 | done (development_only); Q-table frozen for TDo2 (sha256 61cce191...), reorder as fallback | `02_labs/TD4_tabular_q_learning/TD4_completed.ipynb` | `02_labs/TD4_tabular_q_learning/outputs/`, `02_labs/TD4_tabular_q_learning/q_table.npy` |
 | TD3 | Freeze MDP/reward contract and random/reorder baselines; start `RL-01`. |
 | TD4 | Add frozen Q-table, learning configuration and independent development evaluation. |
 | TDo1 | Freeze the forecasting release, final 28-day forecast CSV and controlled handoff. |

@@ -1,0 +1,93 @@
+{
+  "session": "TD4",
+  "evidence_status": "development_only",
+  "config": {
+    "q_table_shape": [
+      9,
+      2,
+      3
+    ],
+    "q_init": 0.0,
+    "alpha": 0.18,
+    "gamma": 0.96,
+    "epsilon_start": 0.85,
+    "epsilon_end": 0.05,
+    "epsilon_schedule": "single linear decay over all 1750 global episodes",
+    "training_seed_blocks": [
+      11,
+      23,
+      37,
+      51,
+      71
+    ],
+    "episodes_per_seed": 350,
+    "total_episodes": 1750,
+    "env_reset_seed": "base_seed*100000 + local_episode (0..349)",
+    "action_rng": "np.random.default_rng(11), one generator for all blocks, separate from env RNG",
+    "greedy_tie_break": "np.argmax (lowest action index)",
+    "development_seeds": [
+      100011,
+      100023,
+      100037,
+      100051,
+      100071
+    ],
+    "truncation": "bootstrap at time-limit truncation; zero continuation only if terminated (never happens here)",
+    "q_table_path": "02_labs/TD4_tabular_q_learning/q_table.npy",
+    "q_table_sha256": "61cce1915bd5798f53c22529c9dbdca52b38c2c946a5b186e28e2d777f19738e",
+    "env_source_sha256": "c8855fee79739cf14df1b610c60d7527785deedd25c2f40c1dfac8ac8cc91256",
+    "rl_source_sha256": "67876db3d589af0acbe614883813112efdb0e0b0995aaa66fbfff30af4f4ab93",
+    "train_seconds": 1.89,
+    "versions": {
+      "python": "3.13.9",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "gymnasium": "1.3.0"
+    }
+  },
+  "development_summary": [
+    {
+      "policy": "reorder",
+      "episode_cost": 42.48,
+      "episode_cost_ci95": "[36.79, 48.17]",
+      "mean_fill_rate": 0.9883,
+      "mean_fill_rate_ci95": "[0.98, 1.00]",
+      "unmet_demand": 1.4,
+      "mean_stock": 1.285,
+      "mean_order_quantity": 1.27
+    },
+    {
+      "policy": "q_learning",
+      "episode_cost": 42.78,
+      "episode_cost_ci95": "[36.53, 49.03]",
+      "mean_fill_rate": 0.985,
+      "mean_fill_rate_ci95": "[0.98, 0.99]",
+      "unmet_demand": 1.8,
+      "mean_stock": 1.225,
+      "mean_order_quantity": 1.26
+    },
+    {
+      "policy": "random",
+      "episode_cost": 87.75,
+      "episode_cost_ci95": "[72.63, 102.87]",
+      "mean_fill_rate": 0.8125,
+      "mean_fill_rate_ci95": "[0.71, 0.91]",
+      "unmet_demand": 15.2,
+      "mean_stock": 2.02,
+      "mean_order_quantity": 0.995
+    }
+  ],
+  "policy_differences_vs_reorder": [
+    [
+      2,
+      "high"
+    ]
+  ],
+  "claim_candidate": "Frozen Q-table matches the reorder heuristic within noise on 5 public development seeds (no superiority shown); provisional.",
+  "limitations": [
+    "5 development episodes",
+    "one training run (5 seed blocks, not 5 independent runs)",
+    "rarely visited high-stock states",
+    "training cost is not evaluation"
+  ]
+}
