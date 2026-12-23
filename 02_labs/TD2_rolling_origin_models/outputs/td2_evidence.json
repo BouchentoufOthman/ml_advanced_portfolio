@@ -1,0 +1,119 @@
+{
+  "session": "TD2",
+  "evidence_status": "development_only",
+  "data_file": "shared/datasets/daily_demand_development.csv",
+  "data_sha256": "b275d65b07f447957dd01b2b2e5c0b23a7d96d9ee791b2edacfd4bfcab6e4765",
+  "config": {
+    "initial": 1250,
+    "step": 60,
+    "n_origins": 3,
+    "origins": [
+      1250,
+      1310,
+      1370
+    ],
+    "horizon": 14,
+    "season": 7,
+    "ets": {
+      "trend": "add",
+      "seasonal": "add",
+      "seasonal_periods": 7,
+      "initialization_method": "estimated"
+    },
+    "sarima": {
+      "order": [
+        1,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        1,
+        7
+      ],
+      "enforce_stationarity": false,
+      "enforce_invertibility": false,
+      "maxiter": 50
+    },
+    "seeds": "none (deterministic fits)"
+  },
+  "summary": [
+    {
+      "model": "sarima",
+      "mae_mean": 6.1369,
+      "mae_std": 1.033,
+      "mae_min": 5.1524,
+      "mae_max": 7.2123,
+      "smape_mean": 6.7013,
+      "smape_std": 1.3595,
+      "folds": 3,
+      "all_converged": true,
+      "warnings": 0,
+      "runtime_s": 2.929,
+      "mae_vs_seasonal_naive_%": -15.7679
+    },
+    {
+      "model": "ets",
+      "mae_mean": 6.1655,
+      "mae_std": 1.1716,
+      "mae_min": 5.0648,
+      "mae_max": 7.397,
+      "smape_mean": 6.739,
+      "smape_std": 1.5272,
+      "folds": 3,
+      "all_converged": true,
+      "warnings": 0,
+      "runtime_s": 0.412,
+      "mae_vs_seasonal_naive_%": -15.3748
+    },
+    {
+      "model": "seasonal_naive",
+      "mae_mean": 7.2857,
+      "mae_std": 1.3571,
+      "mae_min": 6.1429,
+      "mae_max": 8.7857,
+      "smape_mean": 7.8597,
+      "smape_std": 1.4007,
+      "folds": 3,
+      "all_converged": true,
+      "warnings": 0,
+      "runtime_s": 0.009,
+      "mae_vs_seasonal_naive_%": 0.0
+    }
+  ],
+  "decision": {
+    "rule": "prefer SARIMA(1,1,1)(1,0,1,7) for interval-aware release iff its mean MAE <= 1.05 x best development mean MAE; otherwise release the development winner",
+    "best_development_model": "sarima",
+    "best_mae_mean": 6.1369,
+    "sarima_mae_mean": 6.1369,
+    "sarima_within_5pct": true,
+    "selected_for_TDo1": "sarima",
+    "fallback": "seasonal_naive",
+    "fallback_reason": "transparent, always-available comparator if SARIMA fails to fit/converge or produces non-finite forecasts"
+  },
+  "claim_candidate": "On 3 rolling origins x 14 days, SARIMA mean MAE 6.14 vs seasonal naive 7.29; provisional development evidence for TDo1.",
+  "limitations": [
+    "3 origins / 42 dependent days",
+    "no exogenous regressors (promotion, holiday)",
+    "last origin favoured seasonal naive",
+    "Ljung-Box non-rejection is not proof of independence"
+  ],
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "statsmodels": "0.15.0",
+    "sklearn": "1.9.0",
+    "matplotlib": "3.11.1"
+  },
+  "total_runtime_s": 3.35,
+  "artifacts": [
+    "02_labs/TD2_rolling_origin_models/outputs/td2_evidence.json",
+    "02_labs/TD2_rolling_origin_models/outputs/td2_fold_forecasts.png",
+    "02_labs/TD2_rolling_origin_models/outputs/td2_fold_scores.csv",
+    "02_labs/TD2_rolling_origin_models/outputs/td2_protocol.csv",
+    "02_labs/TD2_rolling_origin_models/outputs/td2_sarima_residual_diagnostics.csv",
+    "02_labs/TD2_rolling_origin_models/outputs/td2_summary.csv"
+  ]
+}

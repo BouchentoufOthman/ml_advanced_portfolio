@@ -73,6 +73,7 @@ generative-AI log. Each retained result must remain explainable by both students
 | Session | Status | Notebook | Evidence |
 |---|---|---|---|
 | TD1 | done (development_only) | `02_labs/TD1_temporal_data_baselines/TD1_completed.ipynb` | `02_labs/TD1_temporal_data_baselines/outputs/` |
+| TD2 | done (development_only); SARIMA frozen for TDo1, seasonal naive fallback | `02_labs/TD2_rolling_origin_models/TD2_completed.ipynb` | `02_labs/TD2_rolling_origin_models/outputs/` |
 
 Run any lab notebook from the repository root:
 
