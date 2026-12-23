@@ -1,0 +1,2 @@
+# keep exact bytes so recorded SHA256 hashes stay valid on every OS
+* -text

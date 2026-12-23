@@ -1,0 +1,2 @@
+date_utc,session_or_artifact,student_id,role,contribution,claim_ids,evidence_path,reviewed_by
+2026-12-23,TD1,ob250990,experiment_lead;evidence_steward,"Solo team (approved by the professor). Initialized portfolio from course template; ran TD1 notebook top to bottom; reviewed contract, invariants and baseline table; froze data hash and seasonal-naive baseline; wrote the interpretation (AI-assisted code, see AI_USE_LOG AI-01)",TS-01,02_labs/TD1_temporal_data_baselines/outputs/td1_evidence.json,ob250990

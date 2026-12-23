@@ -1,0 +1,79 @@
+{
+  "session": "TD1",
+  "evidence_status": "development_only",
+  "data_file": "shared/datasets/daily_demand_development.csv",
+  "data_sha256": "b275d65b07f447957dd01b2b2e5c0b23a7d96d9ee791b2edacfd4bfcab6e4765",
+  "contract": {
+    "unit": "one calendar day for the single synthetic demand series",
+    "target": "demand_units (recorded sales; censored when stockout_flag=1)",
+    "frequency": "daily (D), no gaps",
+    "origin": "end of the last training day; TD1 practice origin = 2026-11-05, first forecast date 2026-11-06",
+    "horizon_days": 28,
+    "known_at_origin": [
+      "date / calendar (weekday)",
+      "promotion",
+      "holiday_period",
+      "all demand_units strictly before the origin"
+    ],
+    "not_known_at_origin": [
+      "any demand_units on or after the origin"
+    ],
+    "stockout_semantics": "stockout_flag=1 marks censored recorded sales, NOT latent unconstrained demand",
+    "protected_final_targets": "last 28 dates (2026-12-04 to 2026-12-31) are instructor-only; never read or inferred",
+    "development_file": "daily_demand_development.csv",
+    "data_sha256": "b275d65b07f447957dd01b2b2e5c0b23a7d96d9ee791b2edacfd4bfcab6e4765"
+  },
+  "invariants": "pass",
+  "negative_tests": {
+    "duplicate_date": "caught: duplicate dates",
+    "missing_day": "caught: daily gap or irregular step",
+    "shuffled_order": "caught: dates not strictly increasing",
+    "nonbinary_stockout": "caught: stockout_flag must be binary"
+  },
+  "config": {
+    "train_end": "2026-11-05",
+    "block_start": "2026-11-06",
+    "block_end": "2026-12-03",
+    "horizon": 28,
+    "season": 7,
+    "seeds": "none (deterministic baselines)"
+  },
+  "scores": [
+    {
+      "model": "seasonal_naive",
+      "mae": 9.6071,
+      "smape": 10.1307
+    },
+    {
+      "model": "last_value",
+      "mae": 12.1071,
+      "smape": 12.9562
+    },
+    {
+      "model": "historical_mean",
+      "mae": 12.5571,
+      "smape": 13.4775
+    }
+  ],
+  "failure_window": [
+    "2026-11-25",
+    "2026-12-01"
+  ],
+  "claim_candidate": "Seasonal naive (lag 7) has the lowest MAE among three baselines on the TD1 28-day public development block; provisional, single block.",
+  "limitation": "single 28-day block; stockout periods are censored sales; no repetition across origins",
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "statsmodels": "0.15.0",
+    "sklearn": "1.9.0",
+    "matplotlib": "3.11.1"
+  },
+  "artifacts": [
+    "02_labs/TD1_temporal_data_baselines/outputs/td1_aligned_forecasts.csv",
+    "02_labs/TD1_temporal_data_baselines/outputs/td1_baseline_scores.csv",
+    "02_labs/TD1_temporal_data_baselines/outputs/td1_baselines_aligned.png",
+    "02_labs/TD1_temporal_data_baselines/outputs/td1_evidence.json",
+    "02_labs/TD1_temporal_data_baselines/outputs/td1_series_overview.png"
+  ]
+}
